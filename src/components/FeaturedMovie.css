@@ -1,0 +1,155 @@
+
+/* =========================
+   FILME EM DESTAQUE
+========================= */
+
+.featured-movie {
+  position: relative;
+
+  min-height: 340px;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  padding: 38px;
+
+  overflow: hidden;
+  border: 1px solid #292438;
+  border-radius: 16px;
+
+  background-color: #171827;
+  background-size: cover;
+  background-position: center 30%;
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+
+.featured-content {
+  max-width: 540px;
+  position: relative;
+  z-index: 1;
+}
+
+.featured-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 20px;
+
+  color: #c4b5fd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.featured-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 10px #8b5cf6;
+}
+
+.featured-content h2 {
+  margin-bottom: 14px;
+
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.featured-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.featured-rating img {
+  width: 15px;
+  height: 15px;
+  filter: brightness(0) saturate(100%) invert(78%) sepia(70%)
+    saturate(600%) hue-rotate(2deg) brightness(105%);
+}
+/* =========================
+   INFORMAÇÕES
+========================= */
+
+.featured-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-bottom: 14px;
+
+  color: #d1d5e0;
+  font-size: 12px;
+}
+
+/* =========================
+   SINOPSE
+========================= */
+
+.featured-content p {
+  max-width: 490px;
+
+  color: #c0c4d0;
+  font-size: 12px;
+  line-height: 1.7;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  margin-bottom: 22px;
+}
+
+/* =========================
+   BOTÃO
+========================= */
+
+.featured-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 11px 18px;
+
+  border-radius: 8px;
+  background: #8b5cf6;
+
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.featured-button:hover {
+  background: #7c3aed;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   CARREGAMENTO
+========================= */
+
+.featured-loading {
+  min-height: 340px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+  background: #151925;
+
+  color: #9299aa;
+  font-size: 13px;
+}
+

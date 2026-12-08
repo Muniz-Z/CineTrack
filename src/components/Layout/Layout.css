@@ -1,0 +1,43 @@
+
+/* =========================
+   LAYOUT PRINCIPAL
+========================= */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+
+/* =========================
+   ÁREA PRINCIPAL
+========================= */
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.top-header {
+  height: 76px;
+  min-height: 76px;
+
+  border-bottom: 1px solid #202433;
+  background: #0b0d14;
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+
+.page-content {
+  flex: 1;
+  padding: 32px;
+}

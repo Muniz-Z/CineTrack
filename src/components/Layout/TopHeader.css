@@ -1,0 +1,102 @@
+
+/* =========================
+   HEADER
+========================= */
+
+.top-header {
+  height: 76px;
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 36px;
+
+  background: #0b0d14;
+  border-bottom: 1px solid #202433;
+}
+
+/* =========================
+   TÍTULO DA PÁGINA
+========================= */
+
+.header-page-title h1 {
+  color: #f1f5f9;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* =========================
+   AÇÕES DO HEADER
+========================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.notification-button {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #292e3d;
+  border-radius: 9px;
+
+  background: transparent;
+  color: #a0a7b8;
+  font-size: 19px;
+
+  transition: background 0.2s ease;
+}
+
+.notification-button:hover {
+  background: #1c2030;
+}
+
+.header-divider {
+  width: 1px;
+  height: 28px;
+  background: #292e3d;
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.profile-avatar {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #8b5cf6;
+
+  color: #fff;
+  font-weight: 600;
+}
+
+.profile-chevron {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(0.72);
+}
+.notification-button img {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(0.72);
+}

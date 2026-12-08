@@ -1,0 +1,139 @@
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 28px 18px;
+
+  background: #11141f;
+  border-right: 1px solid #202433;
+}
+
+/* =========================
+   MARCA
+========================= */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 10px;
+  margin-bottom: 48px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+  background: #8b5cf6;
+
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.sidebar-brand h2 {
+  color: #f1f5f9;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+/* =========================
+   NAVEGAÇÃO
+========================= */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nav-label {
+  padding: 0 10px;
+  margin-bottom: 8px;
+
+  color: #737b91;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 11px 12px;
+
+  border-radius: 8px;
+
+  color: #9299aa;
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-item:hover {
+  background: #1c2030;
+  color: #f1f5f9;
+}
+
+.nav-item.active {
+  background: rgba(139, 92, 246, 0.14);
+  color: #a78bfa;
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  object-fit: contain;
+
+  filter: brightness(0) invert(0.72);
+}
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-icon img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+/* =========================
+   PARTE INFERIOR
+========================= */
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 18px;
+
+  border-top: 1px solid #252a39;
+}

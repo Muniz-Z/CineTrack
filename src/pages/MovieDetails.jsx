@@ -1,12 +1,20 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { saveFavorite, removeFavorite, isFavorite } from "../utils/Favorites";
+import {
+  addToWatchlist,
+  addToWatched,
+  isInWatchlist,
+  isWatched,
+} from "../utils/lists";
 
 function MovieDetails() {
   const { id } = useParams();
   const [movie, setMovie] = useState(null);
   const [loading, setLoading] = useState(true);
   const [favorite, setFavorite] = useState(false);
+  const [watchlist, setWatchlist] = useState(false);
+  const [watched, setWatched] = useState(false);
 
   useEffect(() => {
     async function fetchMovie() {
@@ -28,10 +36,12 @@ function MovieDetails() {
   }, [id]);
 
   useEffect(() => {
-    if (movie) {
-      setFavorite(isFavorite(movie.id));
-    }
-  }, [movie]);
+  if (movie) {
+    setFavorite(isFavorite(movie.id));
+    setWatchlist(isInWatchlist(movie.id));
+    setWatched(isWatched(movie.id));
+  }
+}, [movie]);
 
   function handleFavorite() {
     if (favorite) {
@@ -41,6 +51,17 @@ function MovieDetails() {
       saveFavorite(movie);
       setFavorite(true);
     }
+  }
+  function handleWatchlist() {
+  addToWatchlist(movie);
+  setWatchlist(true);
+  setWatched(false);
+  }
+
+  function handleWatched() {
+    addToWatched(movie);
+    setWatched(true);
+    setWatchlist(false);
   }
 
   if (loading) return <p>Carregando detalhes...</p>;
@@ -52,6 +73,15 @@ function MovieDetails() {
 
       <button onClick={handleFavorite}>
         {favorite ? "❤️ Remover dos favoritos" : "🤍 Adicionar aos favoritos"}
+      </button>
+      {!watched && (
+      <button onClick={handleWatchlist}>
+        {watchlist ? "⏰ Já está nos pendentes" : "➕ Quero assistir"}
+      </button>
+      )}
+
+      <button onClick={handleWatched}>
+        {watched ? "✅ Já assistido" : "Marcar como assistido"}
       </button>
 
       <img

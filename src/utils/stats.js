@@ -1,16 +1,16 @@
-import { getFavorites } from "./Favorites";
 import { GENRES_MAP } from "./genres";
+import { getLists } from "./lists";
 
 export function getStats() {
-  const favorites = getFavorites();
+const { watched } = getLists();
 
-  const totalMovies = favorites.length;
+const totalMovies = watched.length;
 
   if (totalMovies === 0) {
     return {
       totalMovies: 0,
       averageRating: 0,
-      topGenreId: null,
+      topGenre: null,
       totalHours: 0,
       genreStats: {},
       weeklyActivity: {},
@@ -19,15 +19,18 @@ export function getStats() {
 
   // ⭐ Média de nota
   const averageRating =
-    favorites.reduce((sum, movie) => sum + movie.vote_average, 0) /
-    totalMovies;
+  watched.reduce((sum, movie) => sum + (movie.vote_average || 0), 0) /
+  totalMovies;
 
   // 🎭 Contagem de gêneros
   const genreCount = {};
-  favorites.forEach((movie) => {
-  movie.genre_ids?.forEach((id) => {
-    genreCount[id] = (genreCount[id] || 0) + 1;
-  });
+
+watched.forEach((movie) => {
+  const mainGenre = movie.genre_ids?.[0];
+
+  if (mainGenre) {
+    genreCount[mainGenre] = (genreCount[mainGenre] || 0) + 1;
+  }
 });
     
   // 🎭 Converter gêneros ID → Nome
@@ -37,26 +40,26 @@ Object.entries(genreCount).forEach(([id, count]) => {
   const name = GENRES_MAP[id] || "Outro";
   genreStats[name] = count;
 });
- const topGenre = Object.keys(genreStats).reduce((a, b) =>
-  genreStats[a] > genreStats[b] ? a : b
-);
+ const topGenre = Object.keys(genreStats).length
+  ? Object.keys(genreStats).reduce((a, b) =>
+      genreStats[a] > genreStats[b] ? a : b
+    )
+  : null;
   // ⏱ Horas assistidas (estimativa: duração média 2h)
   const totalHours = totalMovies * 2;
 
   // 📊 Atividade semanal
   const weeklyActivity = {};
 
-  favorites.forEach((movie) => {
-    const date = new Date(movie.favoritedAt || Date.now());
-    const day = date.toLocaleDateString("pt-BR", { weekday: "short" });
+ watched.forEach((movie) => {
+  if (!movie.watchedAt) return;
 
-    weeklyActivity[day] = (weeklyActivity[day] || 0) + 1;
-  });
- // Dados para gráfico de gêneros
-  const genresData = Object.entries(genreCount).map(([genre, count]) => ({
-    genre,
-    count,
-  }));
+  const date = new Date(movie.watchedAt);
+  const day = ["dom.", "seg.", "ter.", "qua.", "qui.", "sex.", "sáb."][date.getDay()];
+
+  weeklyActivity[day] = (weeklyActivity[day] || 0) + 1;
+});
+
  return {
   totalMovies,
   averageRating: averageRating.toFixed(1),

@@ -1,0 +1,107 @@
+
+/* Card padrão */
+.movie-card {
+  background: #151925;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.25s ease;
+}
+
+/* Novo layout horizontal */
+.movie-card-horizontal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.movie-card-horizontal > img {
+  width: 90px;
+  height: 125px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.movie-card-horizontal h3 {
+  color: #f1f5f9;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* Informações do filme */
+.movie-card-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+}
+
+.movie-card-horizontal h3 {
+  color: #f1f5f9;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+/* Botões de ação */
+.movie-card-horizontal .movie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.movie-card-horizontal .movie-actions button {
+  border: 1px solid #303747;
+  background: #202635;
+  color: #cbd5e1;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.movie-card-horizontal .movie-actions button:hover {
+  border-color: #8b5cf6;
+  color: #ffffff;
+  background: rgba(139, 92, 246, 0.15);
+}
+
+/* Ajustes para cards horizontais compactos */
+.movie-card-horizontal {
+  gap: 10px;
+  padding: 10px;
+  min-height: 150px;
+}
+
+.movie-card-horizontal > img {
+  width: 68px;
+  height: 100px;
+}
+
+.movie-card-horizontal h3 {
+  font-size: 12px;
+  line-height: 1.35;
+  margin-bottom: 8px;
+  overflow-wrap: break-word;
+}
+
+/* Botões mais compactos */
+.movie-card-horizontal .movie-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.movie-card-horizontal .movie-actions button {
+  padding: 5px 7px;
+  font-size: 9px;
+  line-height: 1.2;
+  white-space: normal;
+}

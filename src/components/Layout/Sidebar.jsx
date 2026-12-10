@@ -21,29 +21,29 @@ function Sidebar() {
             Início
           </NavLink>
 
-          <div className="nav-item">
-            <img src="/images/icons/search.svg" alt="" className="nav-icon" />
-            Buscar
-          </div>
+          <NavLink to="/buscar" className="nav-item">
+              <img src="/images/icons/search.svg" alt="" className="nav-icon" />
+               Buscar
+          </NavLink>
 
-          <div className="nav-item">
+          <NavLink to="/lancamentos" className="nav-item">
             <img src="/images/icons/releases.svg" alt="" className="nav-icon" />
             Lançamentos
-          </div>
+          </NavLink>
         </div>
 
         <div className="nav-group">
           <span className="nav-label">MINHA BIBLIOTECA</span>
 
-          <div className="nav-item">
-            <img src="/images/icons/bookmark.svg" alt="" className="nav-icon" />
+          <NavLink to="/pendentes" className="nav-item">
+           <img src="/images/icons/bookmark.svg" alt="" className="nav-icon" />
             Pendentes
-          </div>
+          </NavLink>
 
-          <div className="nav-item">
+          <NavLink to="/assistidos" className="nav-item">
             <img src="/images/icons/watched.svg" alt="" className="nav-icon" />
             Assistidos
-          </div>
+          </NavLink>
 
           <NavLink to="/favoritos" className="nav-item">
             <img src="/images/icons/heart.svg" alt="" className="nav-icon" />
@@ -58,9 +58,9 @@ function Sidebar() {
       </nav>
 
       <div className="sidebar-bottom">
-        <NavLink to="/sobre" className="nav-item">
-          <img src="/images/icons/settings.svg" alt="" className="nav-icon" />
-          Configurações
+        <NavLink to="/configuracoes" className="nav-item">
+         <img src="/images/icons/settings.svg" alt="" className="nav-icon" />
+         Configurações
         </NavLink>
       </div>
     </aside>

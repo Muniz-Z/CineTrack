@@ -1,4 +1,6 @@
 import { useState } from "react";
+import "./MovieCard.css";
+import { Link } from "react-router-dom";
 import {
   saveFavorite,
   removeFavorite,
@@ -12,7 +14,7 @@ import {
   isWatched,
 } from "../utils/lists";
 
-function MovieCard({ movie }) {
+function MovieCard({ movie, variant = "default" }) {
   const [favorite, setFavorite] = useState(isFavorite(movie.id));
   const [watchlist, setWatchlist] = useState(isInWatchlist(movie.id));
   const [watched, setWatched] = useState(isWatched(movie.id));
@@ -34,15 +36,22 @@ function MovieCard({ movie }) {
   }
 
   return (
-    <div className="movie-card">
-      <img
+    <div className={`movie-card ${variant === "horizontal" ? "movie-card-horizontal" : ""}`}>
+     <Link to={`/movie/${movie.id}`}>
+        <img
         src={`https://image.tmdb.org/t/p/w300${movie.poster_path}`}
         alt={movie.title}
-      />
+        />
+    </Link>
 
-      <h3>{movie.title}</h3>
+<div className="movie-card-info">
+  <h3>
+    <Link to={`/movie/${movie.id}`}>
+      {movie.title}
+    </Link>
+  </h3>
 
-      <div className="movie-actions">
+  <div className="movie-actions">
         <button onClick={handleFavorite}>
           {favorite ? "❤️" : "🤍"}
         </button>
@@ -53,12 +62,13 @@ function MovieCard({ movie }) {
           </button>
         )}
 
-        <button onClick={handleWatched}>
+                <button onClick={handleWatched}>
           ✅ Assistido
         </button>
       </div>
     </div>
-  );
+  </div>
+);
 }
 
 export default MovieCard;

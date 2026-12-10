@@ -42,7 +42,11 @@ function RecentReleases() {
               <SkeletonMovieCard key={index} />
             ))
           : movies.slice(0, 5).map((movie) => (
-              <MovieCard key={movie.id} movie={movie} />
+              <MovieCard
+              key={movie.id}
+              movie={movie}
+              variant="horizontal"
+            />
             ))}
       </div>
     </section>

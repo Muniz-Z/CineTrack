@@ -2,7 +2,10 @@
 import { useEffect, useState } from "react";
 import MovieCard from "../MovieCard";
 import SkeletonMovieCard from "../SkeletonMovieCard";
+import { Link } from "react-router-dom";
+import Icon from "../Icon";
 import "./RecentReleases.css";
+
 
 function RecentReleases() {
   const [movies, setMovies] = useState([]);
@@ -34,6 +37,7 @@ function RecentReleases() {
           <h2>Lançamentos recentes</h2>
           <p>Confira os filmes que estão em cartaz</p>
         </div>
+        <Link to="/lançamentos">Ver todos<Icon name="arrow" size={15} /></Link>
       </div>
 
       <div className="recent-releases-grid">
@@ -45,7 +49,7 @@ function RecentReleases() {
               <MovieCard
               key={movie.id}
               movie={movie}
-              variant="horizontal"
+              variant="compact"
             />
             ))}
       </div>

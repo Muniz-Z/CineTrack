@@ -13,6 +13,7 @@ import Watched from "./pages/Watched";
 import Search from "./pages/Search";
 import Releases from "./pages/Releases";
 import Settings from "./pages/Settings";
+import "./styles/pages.css";
 
 function App() {
   return (

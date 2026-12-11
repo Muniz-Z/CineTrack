@@ -1,28 +1,28 @@
 import "./StatsCards.css";
+import Icon from "../Icon";
+
+const cards = [
+  { key: "totalMovies", label: "Filmes assistidos", icon: "check", suffix: "" },
+  { key: "totalHours", label: "Horas assistidas", icon: "clock", suffix: "h" },
+  { key: "averageRating", label: "Nota média", icon: "star", suffix: "" },
+  { key: "topGenre", label: "Gênero favorito", icon: "heart", suffix: "" },
+];
 
 export function StatsCards({ stats }) {
   return (
     <section className="stats-cards">
-      <div className="stat-card">
-        <span className="stat-label">Filmes assistidos</span>
-        <strong className="stat-value">{stats.totalMovies}</strong>
-      </div>
-
-      <div className="stat-card">
-        <span className="stat-label">Horas assistidas</span>
-        <strong className="stat-value">{stats.totalHours}h</strong>
-      </div>
-
-      <div className="stat-card">
-        <span className="stat-label">Nota média</span>
-        <strong className="stat-value">{stats.averageRating}</strong>
-      </div>
-      <div className="stat-card">
-  <span className="stat-label">Gênero favorito</span>
-  <strong className="stat-value">
-    {stats.topGenre || "—"}
-  </strong>
-</div>
+      {cards.map((card) => (
+        <article className="stat-card" key={card.key}>
+          <div className="stat-card-top">
+            <span className="stat-label">{card.label}</span>
+            <span className="stat-icon"><Icon name={card.icon} size={17} /></span>
+          </div>
+          <strong className={`stat-value ${card.key === "topGenre" ? "stat-value-text" : ""}`}>
+            {stats[card.key] || (card.key === "topGenre" ? "—" : 0)}{card.suffix}
+          </strong>
+          <span className="stat-trend">{stats.totalMovies ? "Baseado na sua biblioteca" : "Sem dados ainda"}</span>
+        </article>
+      ))}
     </section>
   );
 }

@@ -1,26 +1,18 @@
-
-import { useEffect, useState } from "react";
 import { getLists } from "../../utils/lists";
 import { getFavorites } from "../../utils/Favorites";
 import "./LibrarySummary.css";
 
 function LibrarySummary() {
-  const [summary, setSummary] = useState({
-    pending: 0,
-    watched: 0,
-    favorites: 0,
-  });
-
-  useEffect(() => {
+ const summary = (() => { 
     const lists = getLists();
     const favorites = getFavorites();
 
-    setSummary({
+return { 
       pending: lists.watchlist.length,
       watched: lists.watched.length,
       favorites: favorites.length,
-    });
-  }, []);
+ };
+})();
 
 const cards = [
   {

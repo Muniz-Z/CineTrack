@@ -45,6 +45,18 @@ export function addToWatched(movie) {
   saveLists(lists);
 }
 
+export function removeFromWatchlist(movieId) {
+  const lists = getLists();
+  lists.watchlist = lists.watchlist.filter((movie) => movie.id !== movieId);
+  saveLists(lists);
+}
+
+export function removeFromWatched(movieId) {
+  const lists = getLists();
+  lists.watched = lists.watched.filter((movie) => movie.id !== movieId);
+  saveLists(lists);
+}
+
 export function removeFromLists(movieId) {
   const lists = getLists();
 

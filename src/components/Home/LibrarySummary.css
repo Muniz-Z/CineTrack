@@ -88,3 +88,7 @@
   color: #737b91;
   font-size: 11px;
 }
+
+@media (max-widht: 700px){
+  .library-summary {grid-template-columns: 1fr; gap: 12px;}
+}
